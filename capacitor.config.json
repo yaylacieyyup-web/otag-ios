@@ -1,0 +1,12 @@
+{
+  "appId": "com.yaylacigames.otag",
+  "appName": "Otağ",
+  "webDir": "www",
+  "backgroundColor": "#0c0e0b",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false,
+    "preferredContentMode": "mobile"
+  }
+}

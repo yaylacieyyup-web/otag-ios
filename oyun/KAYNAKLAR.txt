@@ -1,0 +1,56 @@
+Kullanılan hazır varlıklar (ticari kullanım serbest)
+
+Microsoft Rocketbox: insan, at, köpek, koyun ve inek modellerinin temeli; kıyafetler ve hareket uyarlaması bu oyun için yapıldı (MIT lisansı, metni aşağıda)
+Quaternius: kurt, geyik ve bitki modelleri, animasyonlar (CC0, quaternius.com)
+Poly Haven: zemin (leafy_grass, sparse_grass, forest_ground_04, dirt_floor, rocky_trail), saman (reed_roof_04), dağ, ahşap, keçe dokuları, gökyüzü fotoğrafı, yosunlu kayalar, mağara ve yumuşak kaya dokuları (rock_face_03, sandstone_cracks), yapı dokuları (castle_wall_slates, rough_plaster_broken, rough_wood, clay_roof_tiles_02), yaban çiçekleri ve çimen (CC0, polyhaven.com)
+Evler, dükkânlar, kulübeler, çadırlar, surlar, kaleler, cami, han, saray, mancınık, tekneler, eşyalar ve tavuklar: Blender ile bu oyun için modellendi
+Yazı tipi: Alegreya Sans, Alegreya SC (SIL Open Font License)
+Müzik, ses efektleri, zırh, kumaş, kürk ve şerit dokuları: ElevenLabs ile bu oyun için üretildi
+
+--- Microsoft Rocketbox ---
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Ağaçlar ve ağaç dokuları: EZ-Tree, Copyright (c) 2024 Daniel Greenheck, MIT lisansı
+https://github.com/dgreenheck/ez-tree
+
+MIT License
+
+Copyright (c) 2024 Daniel Greenheck
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

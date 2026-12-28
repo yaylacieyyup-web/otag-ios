@@ -1,0 +1,53 @@
+// Blender'da modellenen büyük yapılar: kapı, alem, halı gibi oynayan ya da parlayan parçalar yine Kit ile eklenir
+import * as T from 'three';import {V,rockGeo} from './world.js';
+import {alem,kapiEk,rug,tug,logs,sack,jar,surKule} from './models.js';import {otYig} from './zemin.js';
+const P2=Math.PI/2,ku=(k,r,x,y,z,al,kas)=>alem(k,x,y+kas+.15+r*1.08,z,al),tac=(k,w,h,x,z,d)=>kapiEk(k,{tur:'kanat',w:w*.48,h:h*.42,x,y:.1,z:z+d/2+.09});
+const kap1=(k,x,y,z,w=1,h=1.85,o={})=>kapiEk(k,{tur:'kanat',tek:1,w,h,x,y,z,...o});
+const min=(k,x,z,h)=>{k.model('minare',x,0,z,{sy:h/10.6,uz:60,kol:[[0,0,.8,.8]]});alem(k,x,h+2.05,z,.7)};
+export const YB={
+ cami(k,l){k.model('cami',0,0,0,{uz:55,kol:[[0,-1,4.1,3.8],...[0,1,2,3].map(i=>[-3.6+i*2.4,5.1,.25])]});k.base=new T.Matrix4().makeTranslation(0,.2,0);ku(k,2.75,0,5.35,-1,1.5,.6);for(const s of[-1,1])for(const z of[1.6,-3.6])ku(k,.75,s*2.95,4.3,z,.55,.2);for(let i=0;i<3;i++)ku(k,.95,-2.4+i*2.4,3.6,4,.55,.12);tac(k,2.3,3.3,0,2.7,.5);k.base=null;
+  min(k,4.7,2.9,9.6+l*.5);if(l>1)min(k,-4.7,2.9,9.6+l*.5);if(l>2){k.model('sadirvan',3.3,0,7.4,{uz:26,kr:1});ku(k,.8,3.3,2.1,7.4,.5,.1)}rug(k,0,6.2,1.4,1.8,0,.24)},
+ medrese(k,l){k.model('medrese',0,0,0,{uz:50,kol:[[0,-.35,4.4,3.15]]});for(const s of[-1,1])for(const z of[-2.4,-.4,1.6])if(z>1||l>1)ku(k,.92,s*3.05,2.95,z,.5,.15);ku(k,1.35,0,3.25,-2.3,.9,.35);tac(k,2.7,4.5,0,2.4,.9);if(l>2)min(k,3.9,-3,8);k.box('wood',1.4,.08,.6,-2.4,.55,3.6);for(const q of[-.55,.55])k.box('dark',.08,.55,.5,-2.4+q,0,3.6);for(let i=0;i<3;i++)k.box(['red','blue','felt2'][i],.3,.07,.22,-2.75+i*.35,.63,3.6,{ry:i*.3});rug(k,2.6,3.9,1.3,1.8,.2)},
+ darphane(k,l){k.model('darphane',0,0,0,{uz:42,kol:[[0,-.15,2.3,2.15]]});ku(k,1.35,0,2.95,-.3,.9,.35);tac(k,1.9,3.3,0,1.75,.5);
+  for(let i=0;i<1+l;i++){const x=2.0+(i%2)*.9,z=2.3+(i>>1)*.7;k.box('dark',.75,.42,.5,x,0,z);k.box('gold',.78,.05,.06,x,.3,z+.24);k.add('gold',new T.SphereGeometry(.34,12,7,0,6.3,0,1.45),x,.32,z,{sy:.55,sz:.65})}k.cyl('bark',.3,.34,.55,-2,0,2.5,{n:12});k.box('iron',.5,.13,.24,-2,.56,2.5);for(let i=0;i<6;i++)k.cyl('gold',.09,.09,.03,-2.4+i*.05,.02+i*.028,3.1,{n:12});if(l>2)tug(k,2.9,1.2,3.2)},
+ saray(k,l){const B2=l>7,kol=[[0,-.9,5,2.8],[0,2.2,1.65,.55]];if(B2)for(const s of[-1,1])for(const z of[1.5,-3.3])kol.push([s*4.9,z,.9]);k.model('saray',0,0,0,{uz:52,kol});k.base=new T.Matrix4().makeTranslation(0,.35,0);ku(k,2.05,0,5.7,-.9,1.3,.55);tac(k,3.3,5.4,0,2.2,1.1);for(const s of[-1,1])ku(k,1.05,s*3.7,3.85,-1.3,.8,.3);if(B2)for(const s of[-1,1])for(const z of[1.5,-3.3]){k.model('skule',s*4.9,0,z,{uz:48});alem(k,s*4.9,7.95,z,.7)}
+  k.base=null;rug(k,0,5.3,1.7,2.2,0,.05);for(const s of[-1,1]){tug(k,s*2.5,4.6,3.8,2);if(B2)tug(k,s*3.4,4.4,3.4,2)}},
+ mancinik(k,l){k.model('mgov',0,0,0,{uz:34,kol:[[0,0,1,1.7]]});k.base=new T.Matrix4().makeRotationX(-.75).setPosition(0,2.5,0);k.model('mkol',0,0,0,{uz:34});k.base=null;for(let i=0;i<4+l*3;i++)k.add('rock',rockGeo(60+i%4),1.9+(i%3)*.42,.18+(i>5?.32:0),-1+(i/3|0)*.45-(i>5?.7:0),{s:.24});logs(k,-1.9,.2,2+l*2,0,2);if(l>1)k.box('dark',.9,.5,.6,2.2,0,1.4)},
+ kule(k,l){const h=4.2+l*.7;k.model('okule',0,0,0,{sy:h/5.6,uz:42,kol:[[-1.35,-1.35,.2],[1.35,-1.35,.2],[-1.35,1.35,.2],[1.35,1.35,.2]]});k.add('gold',new T.SphereGeometry(.09,10,8),0,8.86*h/5.6,0);k.userTop=h},
+ tavla(k,l){k.model('tavla',0,0,0,{uz:36,kol:[[-3.4,-2.8,.2],[0,-2.8,.2],[3.4,-2.8,.2],[0,-4.45,3.5,.2],[-1.8,-2.3,1.3,.3]]});otYig(k,2.6,-2.1,.78,.68)},
+ demir(k,l){k.model('demir',0,0,0,{uz:34,kol:[[-1.9,-1.6,.2],[1.9,-1.6,.2],[-1.9,1.5,.2],[1.9,1.5,.2],[-.9,-.9,.75]]});k.add('coal',new T.CircleGeometry(.44,14),-.9,.74,-.9,{rx:-P2});k.cyl('bark',.3,.34,.55,.6,0,.1,{n:12});k.box('iron',.72,.16,.24,.6,.62,.1);k.box('iron',.3,.12,.2,.6,.53,.1);k.add('iron',new T.ConeGeometry(.1,.32,8),1.1,.7,.1,{rz:-P2});k.box('wood',1.3,.08,.5,1,.75,-1.3);for(const s of[-1,1])k.box('dark',.08,.75,.45,1+s*.55,0,-1.3);for(let i=0;i<4;i++)k.box('iron',.05,.6,.02,.55+i*.28,.83,-1.5,{rx:-.12});k.cyl('dark',.3,.27,.55,-1.6,0,.9,{n:12});if(l>1)for(let i=0;i<3;i++)k.cyl('red',.32,.32,.05,2.05,1.0,-1+i*.8,{c:1,rz:P2,n:18})},
+ kilise(k,x,z,s){k.base=new T.Matrix4().makeScale(s,s,s).setPosition(x,0,z);k.model('kilise',0,0,0,{uz:60});kapiEk(k,{tur:'kanat',w:1.2,h:1.75,x:0,y:0,z:3.3});k.add('gold',new T.SphereGeometry(.24,12,9),0,11.2,0);k.base=null}};
+export const YT={
+ cesme(k){k.model('cesme',0,0,0,{uz:34});k.cyl('gold',.035,.035,.4,0,1.05,.6,{c:1,rx:1.4});jar(k,-1.7,1.2);return[[0,.3,1.5],[-1,.3,1],[1,.3,1]]},
+ han(k){k.model('han',0,0,0,{uz:62});ku(k,1.7,0,4.2,-1.5,1,.7);tac(k,4.2,6.9,0,5,1.6);k.box('dark',.12,.12,2.4,-5.2,.9,8);for(const z of[6.9,9.1])k.cyl('dark',.07,.09,1,-5.2,0,z);logs(k,5.5,8,6,1.5,1.6);sack(k,-4.6,7.2);sack(k,-5.1,7.4);sack(k,-4.8,7.8);rug(k,3,8.2,1.6,2.3,.2);const e=[];for(const x of[-5.5,-1.8,1.8,5.5])for(const z of[-4,-.2,2.6])e.push([x,z,2.9]);return[...e,[0,5,1.9],[-1.4,5,1.2],[1.4,5,1.2],[5.5,8,1]]},
+ kumbet(k){k.model('kumbet',0,0,0,{uz:44});alem(k,0,9.3,0,1);kapiEk(k,{tur:'kanat',w:.92,h:1.75,x:Math.sin(.393)*2.41,y:1,z:Math.cos(.393)*2.41,ry:.393});return[[0,0,3.05]]},
+ sutun(k){k.model('sutun',0,0,0,{uz:44});return[[-3.6,1.4,.62],[-1.2,1.4,.62],[1.2,1.4,.62],[3.6,1.4,.62],[-3.6,-2.4,.62],[3.6,-2.4,.62],[1.4,4.2,.75],[3.1,4.9,.75],[-.8,-2.2,.75],[5.9,1,.75]]}};
+export const YK={
+ hamam(k){k.model('hamam',0,0,0,{uz:50});ku(k,1.7,0,3.1,1.1,.7,.4);ku(k,2,0,3.5,-3.4,.8,.45);tac(k,2.6,4.1,0,3.4,.8);logs(k,-2.5,-6.9,8,P2,1.6);return[[[0,-1.2,4.4,4.75],[0,3.4,1.4,.45]],[[3.2,-6.2,.7],[-2.5,-6.9,1]],[[3.2,5.2,-6.2]]]},
+ degirmen(k){k.model('degirmen',0,0,0,{uz:55});kap1(k,0,.02,2.94);sack(k,1.5,3.1);sack(k,1.95,2.9,.9,'felt');return[[],[[0,0,3.0],[1.7,3,.45]],[],{kol:[0,5.4,3.35]}]},
+ tekke(k){k.model('tekke',0,0,0,{uz:46});kap1(k,0,.12,2.44);k.box('wood',1.6,.09,.5,-1.5,.5,3);for(const s of[-.65,.65])k.box('dark',.09,.36,.42,-1.5+s,.15,3);rug(k,1.4,3.05,1.2,1.7,P2,.17);ku(k,1.9,0,3.5,-.3,.8,.35);return[[[0,-.3,4.7,2.75]],[[-2.1,3.1,.2],[2.1,3.1,.2]],[[3.4,4.5,-1.5]]]},
+ demirhane(k){k.model('demirhane',0,0,0,{uz:44});kap1(k,-1.2,.02,.74);k.add('coal',new T.CircleGeometry(.42,14),1.6,.97,1.3,{rx:-P2});k.cyl('dark',.32,.38,.6,.2,0,2.3);k.box('iron',.75,.2,.27,.2,.6,2.3);for(let i=0;i<5;i++){k.bar('wood',V(2.5,0,1.9+i*.16),V(2.75,1.7,1.2+i*.16),.02);k.add('iron',new T.ConeGeometry(.05,.24,6),2.77,1.8,1.17+i*.16)}k.lathe('wood',[[0,0],[.34,0],[.43,.5],[.34,.8],[.3,.8]],{x:-2.4,z:2,n:14});return[[[0,-1.4,2.6,2.05],[1.6,1.2,.75,.7]],[[.2,2.3,.45],[-2.4,2,.45]],[[1.6,5.9,.4]],{ates:[1.6,1.05,1.3]}]},
+ tapinak(k){k.model('tapinak',0,0,0,{uz:50});kapiEk(k,{tur:'kanat',w:1.4,h:2.1,x:0,y:.46,z:1.42});return[[[0,-1.4,2.65,2.85]],[[-3,3.9,.5],[-1.1,3.9,.5],[1.1,3.9,.5],[3,3.9,.5],[3.9,5.9,.8]]]},
+ rsaray(k){k.model('rsaray',0,0,0,{uz:62});k.add('gold',new T.SphereGeometry(.28,12,9),0,13.1,-2.2);for(const s of[-1,1])k.box('mor',.05,2.6,1.1,s*4.8,2.9,1.72,{ry:P2});kapiEk(k,{tur:'kanat',w:1.6,h:2.3,x:0,y:.26,z:1.64});const c=[];for(let i=0;i<6;i++)c.push([-3.5+i*1.4,4,.34]);return[[[0,-2,7.55,3.6],[8,-.4,1.6,1.6],[-8,-.4,1.6,1.6]],c]},
+ rsarnic(k){k.model('rsarnic',0,0,0,{uz:40});kap1(k,0,.02,2.14,1.15);return[[[0,0,2.55,2.05]],[[1.7,2.4,.35],[-1.7,2.4,.35]]]},
+ anit(k){k.model('anit',0,0,0,{uz:50});k.add('gold',new T.SphereGeometry(.5,18,14),0,9.55,0);for(const y of[4.3,6])k.lathe('gold',[[.56,y],[.56,y+.12]],{x:0,z:0,n:20});return[[],[[0,0,2.5]]]},
+ kuyu(k){k.model('kuyu',0,0,0,{uz:30});return[[],[[0,0,1.12]]]},
+ burc(k){k.model('burc',0,0,0,{uz:56});for(const s of[-1,1])k.box('mor',1,2.8,.05,s*2.1,2.2,3.14);kap1(k,0,.02,3.14,1.15,1.9);return[[[0,0,3.1,3.1]]]},
+ kisla(k){k.model('kisla',0,0,0,{uz:48});kap1(k,0,.02,2.35,1.05,1.9);for(let j=0;j<5;j++){k.bar('wood',V(2.6+j*.2,0,2.95),V(2.7+j*.18,1.9,2.4),.022);k.add('iron',new T.ConeGeometry(.05,.24,6),2.72+j*.18,2,2.38)}return[[[0,0,4.3,2.25],[3,2.8,.6,.3]],[],[[-2.5,5,0]]]},
+ // kent suru: parçalar altışar altışar birleşir
+ sur(k,Q,rum){const kol=[],n=Math.round(2*Math.PI*Q/4.6),sx=(2*Math.PI*Q/n+.12)/4.62,nk=Q>30?12:8,a='surd',r=rum?'r':'',gr={},koy=(t,e)=>(gr[Math.floor(t/(2*Math.PI)*(Q>30?12:6))]??=[]).push(e);
+  for(let i=0;i<n;i++){const t=(i+.5)/n*2*Math.PI,x=Math.sin(t)*Q,z=Math.cos(t)*Q;if(Math.abs(z)<4.4)continue;koy(t,[r+a+(i%3===1?1:0),x,0,z,t,sx])}
+  for(let i=0;i<nk;i++){const t=(i+.5)/nk*2*Math.PI,x=Math.sin(t)*Q,z=Math.cos(t)*Q;if(Math.abs(z)<6)continue;koy(t,[r+'surk',x,0,z,t+i]);kol.push([x,z,2.1])}
+  for(const g in gr)k.dizi(gr[g],{uz:50});for(const s of[-1,1]){k.model('kapi',s*Q,0,0,{ry:s*P2,mor:rum,uz:75});for(const t of[-1,1])kol.push([s*Q,t*4.6,2.5])}return kol}};
+// kalelerin ek kuleleri
+export const surKY=(k,x,z,cati,H)=>cati?k.model('surk',x,0,z,{s:.86,sy:H/5.5,uz:50}):k.model('osurk',x,0,z,{sy:H/5.4,uz:50});
+// obanın ve kalelerin taş suru
+export function surY(k,l,R0,a0,a1,uc){const h=2.9+l*.35,ki=2.35/R0,ky=h/3.6,G=[],rum=uc&&a0<-3;if(rum)k.M.mor??=new T.MeshStandardMaterial({color:'#5a2a6b',roughness:.8,side:T.DoubleSide});
+ for(const[a,b]of uc?[[a0,-ki],[ki,a1]]:[[ki-Math.PI,-ki],[ki,Math.PI-ki]]){const n=Math.round((b-a)*R0/4),w=(b-a)*R0/n;let g=[];for(let i=0;i<n;i++){const t=a+(b-a)*(i+.5)/n;g.push(['osur'+(i%4===2?1:0),Math.sin(t)*R0,0,Math.cos(t)*R0,t,(w+.1)/4.02,ky]);if(g.length===6){G.push(g);g=[]}}if(g.length)G.push(g)}
+ surKule(l,R0,uc).forEach(([x,z,r],i)=>{const kp=i<(uc?2:4),yo=z<0&&kp?-1:1,H=h+(kp?1.75:1.15),e=['osurk',x,0,z,i*1.3,r/1.55,H/5.4,r/1.55];let b=G[0],m=1e9;for(const g of G){const d=Math.hypot(g[0][1]-x,g[0][3]-z);if(d<m){m=d;b=g}}b.push(e);
+  if(kp||l>2){k.cyl('dark',.05,.06,2.6,x,H,z);k.add('gold',new T.SphereGeometry(.09,10,8),x,H+2.65,z)}
+  if(kp)k.add(rum?'mor':'kilim',(()=>{const g=new T.PlaneGeometry(.95,2.1),u=g.attributes.uv;for(let j=0;j<u.count;j++)u.setXY(j,u.getX(j)*.5,1-(384-u.getY(j)*256)/512);return g})(),x,2.7,z+(r+.16)*yo,yo<0?{ry:Math.PI}:{})});
+ if(rum)for(const s of[-1,1])for(const[w,h,y]of[[.86,.07,3.6],[.86,.07,1.86],[.2,.2,2.75],[.5,.06,3.2],[.5,.06,2.3]])k.box('gold',w,h,.03,s*3.75,y,R0+1.55+.17);
+ for(const g of G)k.dizi(g,{uz:42});
+ for(const g of uc?[1]:[1,-1]){k.model(rum?'rsurg':'osurg',0,h-3.6,R0*g,{ry:g<0?Math.PI:0,uz:50});if(!rum)k.add('gold',new T.TorusGeometry(.3,.05,8,20),0,h+.62,(R0+.74)*g),k.add('gold',new T.OctahedronGeometry(.17),0,h+.62,(R0+.74)*g,{sz:.4})}
+ if(!uc)for(const s of[-1,1]){const a=s*.42,L=[];for(let i=0;i<9;i++){const r=R0-.62-.35,t=a+s*i*.0133,H=.35*(i+1)*h/3.15;k.add('tas',(()=>{const g=new T.BoxGeometry(.55,H,.7),u=g.attributes.uv;for(let j=0;j<u.count;j++)u.setXY(j,u.getX(j)*.24,u.getY(j)*H*.4);return g})(),Math.sin(t)*r,H/2,Math.cos(t)*r,{ry:t})}}}
